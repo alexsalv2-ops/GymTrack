@@ -1,0 +1,14 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/; worker-src blob:; connect-src https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/ https://cdn.jsdelivr.net/npm/@tesseract.js-data/ita@1.0.0/; img-src blob: data:; form-action 'none'; base-uri 'none'"><title>GymTrack OCR isolato</title><script src="https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script></head><body><script>
+let busy=false;
+window.addEventListener('message',async e=>{
+ if(e.source!==parent||e.origin!=='https://alexsalv2-ops.github.io'||e.data?.type!=='renpho-ocr'||busy)return;
+ const {file,generation}=e.data,send=(type,more={})=>parent.postMessage({type,generation,...more},e.origin);
+ if(!(file instanceof Blob)||file.size>12*1024*1024||!/^image\/(jpeg|png|webp)$/.test(file.type))return;
+ busy=true;let worker,bitmap;
+ try{if(!window.Tesseract)throw Error('Motore non caricato');bitmap=await createImageBitmap(file);const scale=Math.min(3,Math.max(1,900/bitmap.width),Math.sqrt(12000000/(bitmap.width*bitmap.height)));
+ const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();bitmap=null;
+ worker=await Tesseract.createWorker('ita',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/ita@1.0.0/4.0.0_best_int',cacheMethod:'none',workerBlobURL:true,logger:m=>send('ocr-progress',{status:m.status,progress:m.progress})});
+ await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});let result=await worker.recognize(canvas);send('ocr-result',{text:String(result.data.text||'').slice(0,24000)});
+ }catch(err){send('ocr-error',{error:String(err?.message||'motore non disponibile').slice(0,100)})}finally{bitmap?.close();if(worker)try{await worker.terminate()}catch{}busy=false}
+});
+</script></body></html>
