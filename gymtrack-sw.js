@@ -1,5 +1,5 @@
 'use strict';
-const root=self.registration.scope,app=new URL('beta.html',root).href,inbox='gymtrack-private-inbox-v1',shell='gymtrack-shell-v0235',share=new URL('receive-report',root).href;
+const root=self.registration.scope,app=new URL('beta.html',root).href,inbox='gymtrack-private-inbox-v1',shell='gymtrack-shell-v0236',share=new URL('receive-report',root).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(shell);await c.addAll([app,new URL('gymtrack.webmanifest',root).href,new URL('gymtrack-192.svg',root).href,new URL('gymtrack-512.svg',root).href]);await self.skipWaiting()})()));
 async function cleanInbox(){const c=await caches.open(inbox);for(const k of await c.keys()){let r=await c.match(k);if(!r||Date.now()-Number(r.headers.get('X-GymTrack-Time'))>900000)await c.delete(k)}}
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('gymtrack-shell-')&&k!==shell)await caches.delete(k);await cleanInbox();await self.clients.claim()})()));
