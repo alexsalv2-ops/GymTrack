@@ -1,6 +1,6 @@
 'use strict';
-const root=self.registration.scope,app=new URL('beta.html',root).href,inbox='gymtrack-private-inbox-v1',shell='gymtrack-shell-v0244',share=new URL('receive-report',root).href;
-self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(shell);await c.addAll([app,new URL('gymtrack.webmanifest',root).href,new URL('gymtrack-192.svg',root).href,new URL('gymtrack-512.svg',root).href,new URL('assets/exercise-machine-sprite.b64.txt',root).href]);await self.skipWaiting()})()));
+const root=self.registration.scope,app=new URL('beta.html',root).href,inbox='gymtrack-private-inbox-v1',shell='gymtrack-shell-v0245',share=new URL('receive-report',root).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(shell);await c.addAll([app,new URL('gymtrack.webmanifest',root).href,new URL('gymtrack-192.svg',root).href,new URL('gymtrack-512.svg',root).href,new URL('assets/exercise-machine-sprite.b64.txt',root).href,new URL('assets/shoulder-poses-realistic.b64.txt',root).href]);await self.skipWaiting()})()));
 async function cleanInbox(){const c=await caches.open(inbox);for(const k of await c.keys()){let r=await c.match(k);if(!r||Date.now()-Number(r.headers.get('X-GymTrack-Time'))>900000)await c.delete(k)}}
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('gymtrack-shell-')&&k!==shell)await caches.delete(k);await cleanInbox();await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
@@ -10,6 +10,6 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
  if(!type)throw Error('Immagine non riconosciuta');
  await cleanInbox();let id=crypto.randomUUID(),c=await caches.open(inbox);await c.put(new URL('__share-inbox/'+id,root).href,new Response(f,{headers:{'Content-Type':type,'X-GymTrack-Time':String(Date.now()),'Cache-Control':'no-store'}}));const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of clients){if(client.url.startsWith(app))client.postMessage({type:'gymtrack-report-received'})}return Response.redirect(app+'?shared='+id,303)
  }catch{return Response.redirect(app+'?shareError=1',303)}})());return}
- if(r.method==='GET'&&u.origin===new URL(root).origin&&u.pathname===new URL('assets/exercise-machine-sprite.b64.txt',root).pathname){e.respondWith((async()=>{const cache=await caches.open(shell);return await cache.match(r)||await fetch(r)})());return}
+ if(r.method==='GET'&&u.origin===new URL(root).origin&&u.pathname===new URL('assets/exercise-machine-sprite.b64.txt',root).pathname||u.pathname===new URL('assets/shoulder-poses-realistic.b64.txt',root).pathname){e.respondWith((async()=>{const cache=await caches.open(shell);return await cache.match(r)||await fetch(r)})());return}
  if(r.method==='GET'&&r.mode==='navigate'&&u.origin===new URL(root).origin&&u.pathname===new URL(app).pathname){e.respondWith((async()=>{try{let response=await fetch(r,{cache:'no-store'});if(response.ok){let c=await caches.open(shell);await c.put(app,response.clone());return response}throw Error('Network')}catch{return await caches.match(app)||new Response('Apri GymTrack online per il primo utilizzo.',{status:503})}})())}
 });
