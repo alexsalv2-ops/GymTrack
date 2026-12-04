@@ -128,8 +128,7 @@ function photoButton(src,name,large=false){src=safePhoto(src);return src?'<butto
 // concentration curl, lat pulldown, treadmill.
 const machineSpriteIndexes={
  bike:0,walk:7,leg:1,legcurl:2,row:3,seatedrow:6,fly:4,
- curl:5,latpulldown:6,latneutral:6,pushdown:6,press:4,lateral:5,
- dip:6,knee:6,parallelknee:6,declineabs:5,declineoblique:5
+ curl:5,latpulldown:6,latneutral:6,pushdown:6
 };
 let machineSpriteLoaded=false;
 async function loadMachineSprite(){
@@ -138,7 +137,7 @@ async function loadMachineSprite(){
   if(!response.ok)throw Error('sprite unavailable');
   const encoded=(await response.text()).trim();
   if(encoded.length<1000||encoded.length>120000||!/^[A-Za-z0-9+/=]+$/.test(encoded))throw Error('sprite invalid');
-  document.documentElement.style.setProperty('--machine-sprite',"url(data:image/jpeg;base64,"+encoded+")");
+  document.documentElement.style.setProperty('--machine-sprite','url("data:image/jpeg;base64,'+encoded+'")');
   machineSpriteLoaded=true;
  }catch(e){machineSpriteLoaded=false}
  // Re-render only when the user isn't editing a form.
