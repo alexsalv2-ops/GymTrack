@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10151e"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gymtrack-garmin.alexsalv2.workers.dev; form-action 'none'; base-uri 'none'"><title>GymTrack · Beta 0.2.41</title><link rel="manifest" href="./gymtrack.webmanifest"><link rel="icon" href="./gymtrack-192.svg" type="image/svg+xml">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10151e"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gymtrack-garmin.alexsalv2.workers.dev; form-action 'none'; base-uri 'none'"><title>GymTrack · Beta 0.2.42</title><link rel="manifest" href="./gymtrack.webmanifest"><link rel="icon" href="./gymtrack-192.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#10151e;--card:#1b2532;--soft:#253343;--ink:#f4f7fb;--muted:#a8b8c9;--line:#354456;--lime:#c6f76e;--on:#14200a;--warn:#ffbd92}html[data-theme=light]{color-scheme:light;--bg:#edf1f4;--card:#fff;--soft:#e4ebf1;--ink:#17212d;--muted:#526476;--line:#cbd6df;--lime:#b6e862;--on:#14200a;--warn:#9e4d00}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}header,main{max-width:960px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between}header b{font-size:25px;letter-spacing:-1px}header b span{color:#82b83a}small,.muted{color:var(--muted)}main{padding-bottom:104px}h1{font-size:27px;margin:4px 0 12px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0}p{line-height:1.5;margin:8px 0 12px}button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 13px;cursor:pointer;font-weight:650;min-height:42px}button.primary{background:var(--lime);color:var(--on);border-color:var(--lime)}button:disabled{opacity:.45}button.danger{color:var(--warn)}button.tiny{min-height:34px;padding:5px 10px;font-size:13px}input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0}input[type=checkbox]{width:20px;height:20px;accent-color:#8abf37}label{display:block;font-size:12px;color:var(--muted);margin:6px 0 5px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.hero{border-color:#749b3e;background:linear-gradient(140deg,var(--card),var(--soft))}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{background:var(--soft);border-radius:13px;padding:13px;min-width:0}.stat b{display:block;font-size:24px;margin-top:5px;overflow-wrap:anywhere}.wide{width:100%}.line{border-top:1px solid var(--line);margin:10px 0}.item{border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border-bottom:0}.thumb{width:60px;height:60px;object-fit:cover;border-radius:12px;background:var(--soft)}.largephoto{width:100%;max-height:250px;object-fit:contain;background:var(--soft);border-radius:12px}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:5px 2px calc(5px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:150px;border:0;background:none;font-size:11px;padding:5px 1px;min-height:48px;color:var(--muted)}.nav button.active{color:var(--ink);background:var(--soft)}.nav b{display:block;font-size:19px;color:#82b83a}.sets{display:grid;grid-template-columns:25px minmax(55px,1fr) minmax(55px,1fr) 46px 34px;align-items:center;gap:7px;margin:8px 0}.sets input{text-align:center;padding:8px 4px}.sets button{padding:5px;min-height:32px}.bar{height:8px;border-radius:12px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#8abf37}.timer{position:sticky;top:4px;z-index:2;background:var(--soft);border:1px solid var(--line);padding:10px;border-radius:12px;margin:12px 0}.timer strong{font-size:25px;font-variant-numeric:tabular-nums}.warn{color:var(--warn)}.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);padding:12px 20px;background:var(--lime);color:var(--on);border-radius:12px;max-width:90%;z-index:10;font-weight:bold}.hidden{display:none!important}dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(95vw,560px);max-height:90vh;overflow:auto;padding:16px}dialog::backdrop{background:#0009}a{color:var(--ink)}.tag{font-size:11px;color:var(--muted)}.bars{display:grid;gap:8px}.chartrow{display:grid;grid-template-columns:80px 1fr 66px;align-items:center;gap:8px}.chartrow span:last-child{text-align:right}.search{margin:8px 0}.tiles button{text-align:left;min-height:78px}.tiles b{font-size:18px;display:block;margin-bottom:4px}@media(min-width:720px){main{padding-top:8px}.hero h1{font-size:34px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:360px){.panel{padding:12px}.stat b{font-size:20px}.sets{gap:4px}}
 
@@ -33,7 +33,8 @@ html[data-theme=dark] header b span{color:#a8ff35}
 @media(min-width:650px){.exercise-card-main{padding:17px 20px}.exercise-card-main>.photo-open,.exercise-card-main>.standard-exercise-figure{width:78px;height:78px}}
 .exercise-card-main[data-act="editPlanCard"]{cursor:pointer;outline-offset:-3px}.exercise-card-main[data-act="editPlanCard"]:focus-visible{outline:2px solid var(--lime);border-radius:16px}.exercise-open-indicator{color:var(--lime);font-size:26px;font-weight:700;line-height:1;align-self:center;flex:none}.exercise-card-main[data-act="editPlanCard"]:active{background:#1b281b}.exercise-card-main .photo-open{z-index:1}
 .machine-thumb{background-image:var(--machine-sprite,none);background-repeat:no-repeat;background-size:800% 100%;background-color:#090d0b;border-color:#263429!important;box-shadow:none!important}.machine-thumb.standard-large{width:100%;height:220px;background-size:800% 100%;max-width:320px;margin:12px auto}.machine-thumb.standard-large small{position:absolute;bottom:0;left:0;right:0;color:#e8f4e3;background:#000a;padding:5px;font-size:11px;line-height:1.2}.machine-thumb{position:relative}.machine-thumb svg{display:none!important}.machine-thumb.standard-placeholder{background-image:none}.exercise-card-main .machine-thumb{background-color:#080b09}
-</style></head><body><header><div><b>GYM<span>TRACK</span></b><br><small>Personal fitness dashboard · Beta 0.2.41</small></div><button class="tiny" data-act="go" data-tab="settings">⚙</button></header><main id="app"></main><nav id="nav" class="nav"></nav><dialog id="dlg"></dialog><dialog id="exerciseInfo" aria-labelledby="exerciseInfoTitle"></dialog><dialog id="photoViewer" aria-labelledby="photoTitle"><div class="photo-head"><h2 id="photoTitle">Foto macchinario</h2><button type="button" id="photoClose" aria-label="Chiudi foto">✕ Chiudi</button></div><div id="photoStage" tabindex="0" aria-label="Foto ingrandita, scorri per vedere i dettagli"><div id="photoCanvas"><img id="photoFull" alt=""></div></div><div class="photo-tools"><button type="button" id="photoMinus" aria-label="Riduci zoom">−</button><span id="photoZoomLevel" aria-live="polite">1×</span><button type="button" id="photoPlus" aria-label="Aumenta zoom">+</button><button type="button" id="photoFit">Adatta</button></div><small class="muted">Usa + e − per ingrandire; scorri la foto per leggere la targhetta.</small></dialog><div id="toast" class="toast hidden" role="status"></div><input id="renphoImage" type="file" class="hidden" accept="image/jpeg,image/png,image/webp"><input id="renphoFile" type="file" class="hidden" accept=".csv,text/csv,text/plain"><input id="fitFile" type="file" class="hidden" accept=".zip,.fit,application/zip,application/octet-stream"><input id="backup" class="hidden" type="file" accept=".json,application/json"><script>
+.exercise-muscle{display:block;color:#a8ff35;font-size:12px;line-height:1.35;margin:0 0 8px;letter-spacing:.1px}.bench-abs-thumb{background:linear-gradient(145deg,#131a17,#070a08);border:1px solid #354630;overflow:hidden}.bench-abs-thumb svg{display:block!important;width:100%;height:100%;object-fit:contain}.bench-abs-thumb.standard-large{width:100%;min-height:180px;padding:8px;max-width:330px}.bench-abs-thumb.standard-large svg{height:180px}.bench-abs-thumb.standard-large small{font-size:11px;color:#b8c5b5}
+</style></head><body><header><div><b>GYM<span>TRACK</span></b><br><small>Personal fitness dashboard · Beta 0.2.42</small></div><button class="tiny" data-act="go" data-tab="settings">⚙</button></header><main id="app"></main><nav id="nav" class="nav"></nav><dialog id="dlg"></dialog><dialog id="exerciseInfo" aria-labelledby="exerciseInfoTitle"></dialog><dialog id="photoViewer" aria-labelledby="photoTitle"><div class="photo-head"><h2 id="photoTitle">Foto macchinario</h2><button type="button" id="photoClose" aria-label="Chiudi foto">✕ Chiudi</button></div><div id="photoStage" tabindex="0" aria-label="Foto ingrandita, scorri per vedere i dettagli"><div id="photoCanvas"><img id="photoFull" alt=""></div></div><div class="photo-tools"><button type="button" id="photoMinus" aria-label="Riduci zoom">−</button><span id="photoZoomLevel" aria-live="polite">1×</span><button type="button" id="photoPlus" aria-label="Aumenta zoom">+</button><button type="button" id="photoFit">Adatta</button></div><small class="muted">Usa + e − per ingrandire; scorri la foto per leggere la targhetta.</small></dialog><div id="toast" class="toast hidden" role="status"></div><input id="renphoImage" type="file" class="hidden" accept="image/jpeg,image/png,image/webp"><input id="renphoFile" type="file" class="hidden" accept=".csv,text/csv,text/plain"><input id="fitFile" type="file" class="hidden" accept=".zip,.fit,application/zip,application/octet-stream"><input id="backup" class="hidden" type="file" accept=".json,application/json"><script>
 'use strict';
 const $=s=>document.getElementById(s),app=$('app'),dlg=$('dlg'),KEY='gymtrack-beta-02',clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>crypto.randomUUID(),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=(v,d=0)=>v===''||v==null?d:Number.isFinite(+v)?+v:d,lim=(v,a,b)=>Math.min(b,Math.max(a,N(v,a))),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},fmt=v=>v==null||!Number.isFinite(+v)?'—':(+v).toLocaleString('it-IT',{maximumFractionDigits:2}),dateLabel=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—',safeId=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(s),safeDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s),safePhoto=s=>typeof s==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<2000000?s:'';
 const groups=['Macchinari','Panche','Pesi liberi','Corpo libero','Cardio'];
@@ -50,10 +51,9 @@ const defaultPlans=[
   {id:'parallelknee',n:2,reps:8,weight:null,minutes:5,rest:90},
   {id:'pushdown',n:1,reps:8,weight:25,minutes:5,rest:120},
   {id:'declineabs',n:2,reps:15,weight:null,minutes:5,rest:90},
-  {id:'declineoblique',n:1,reps:12,weight:null,minutes:5,rest:90},
   {id:'walk',n:3,reps:10,weight:null,minutes:6,rest:90}
  ]},
- ...[['Giorno B · Spalle e braccia',['bike','press','lateral','curl','row','pushdown','seatedrow','knee','walk']],['Giorno C · Corpo intero',['bike','leg','legcurl','row','fly','curl','latneutral','knee','walk']]].map(([name,ids])=>({name,items:ids.map(id=>({id,n:3,reps:10,weight:null,minutes:5,rest:90}))}))
+ ...[['Giorno B · Spalle e braccia',['bike','press','lateral','curl','row','pushdown','seatedrow','knee','walk']],['Giorno C · Corpo intero',['bike','leg','legcurl','row','fly','curl','latneutral','knee','declineabs','walk']]].map(([name,ids])=>({name,items:ids.map(id=>({id,n:3,reps:10,weight:null,minutes:5,rest:90}))}))
 ];
 defaultPlans[1].items.find(x=>x.id==='seatedrow').weight=35;
 defaultPlans[2].items.find(x=>x.id==='latneutral').weight=40;
@@ -143,7 +143,22 @@ async function loadMachineSprite(){
  // Re-render only when the user isn't editing a form.
  if(tab==='plans'&&!dlg.open&&!app.contains(document.activeElement))render();
 }
+function benchAbsImage(x,large=false){
+ const name=E(x.name);
+ // Inclined bench with foam ankle rollers, raised support and dark steel frame.
+ const svg='<svg viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panca inclinata per addominali">'+
+ '<defs><linearGradient id="benchPad" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#313a38"/><stop offset="1" stop-color="#090e0d"/></linearGradient></defs>'+
+ '<ellipse cx="85" cy="116" rx="66" ry="5" fill="#121918"/>'+
+ '<g stroke="#697976" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+
+ '<path d="M37 109L137 35M38 109H151M65 87V110M126 45V109M130 42L146 28"/></g>'+
+ '<path d="M38 101L125 36Q130 33 134 39L47 106Z" fill="url(#benchPad)" stroke="#47524f" stroke-width="2"/>'+
+ '<g fill="#a8ff35" stroke="#78b928" stroke-width="2"><rect x="133" y="13" width="12" height="27" rx="6"/><rect x="148" y="28" width="12" height="24" rx="6"/></g>'+
+ '<g stroke="#a8ff35" stroke-width="3"><path d="M130 30L153 38"/></g></svg>';
+ const label=large?'<small>Immagine standard · sostituibile con la foto della tua panca</small>':'';
+ return '<div class="standard-exercise-figure bench-abs-thumb'+(large?' standard-large':'')+'" role="img" aria-label="Attrezzo standard: '+name+'">'+svg+label+'</div>';
+}
 function standardExerciseFigure(x,large=false){
+ if(x.id==='declineabs'||x.id==='declineoblique')return benchAbsImage(x,large);
  const name=E(x.name);
  const index=machineSpriteIndexes[x.id];
  const classes='standard-exercise-figure machine-thumb'+(large?' standard-large':'');
@@ -344,7 +359,6 @@ function agreedPlanA(){
   ['parallelknee',2,8,null,90],
   ['pushdown',1,8,25,120],
   ['declineabs',2,15,null,90],
-  ['declineoblique',1,12,null,90],
   ['walk',0,0,null,0]
  ];
  const list=[];
@@ -488,6 +502,42 @@ function ensureCNeutralGrip(){
  try{localStorage.setItem(marker,'done')}catch{}
  return changed;
 }
+// One-time migration of CURRENT plan templates, not logged history.
+// Abdominal obliques are performed within the inclined bench abdominal exercise.
+function consolidateBenchAbs(){
+ const marker='gymtrack-bench-abs-consolidated-20261204-v1';
+ try{if(localStorage.getItem(marker)==='done')return false}catch{}
+ let changed=false;
+ const a=state.plans[0],c=state.plans[2];
+ if(!a||!c)return false;
+ const aBefore=a.items.length;
+ a.items=a.items.filter(p=>p.id!=='declineoblique');
+ if(a.items.length!==aBefore)changed=true;
+ // Add inclined-bench abs to C, before the final treadmill; preserve existing goals.
+ if(!c.items.some(p=>p.id==='declineabs')){
+  const bench=state.exercises.find(p=>p.id==='declineabs');
+  if(bench){
+   const treadmillIndex=c.items.findIndex(p=>p.id==='walk');
+   c.items.splice(treadmillIndex>=0?treadmillIndex:c.items.length,0,{id:'declineabs',n:3,reps:15,weight:null,rest:90});
+   changed=true;
+  }
+ }
+ if(changed&&!persist())return false;
+ try{localStorage.setItem(marker,'done')}catch{}
+ return changed;
+}
+// Muscles shown under every exercise title, independent of editable exercise labels.
+const muscleDescriptions={
+ bike:'Cardio · riscaldamento',walk:'Cardio · defaticamento',
+ lateral:'Deltoidi laterali',press:'Spalle · tricipiti',
+ row:'Dorsali · romboidi',seatedrow:'Dorsali · romboidi · bicipiti',
+ curl:'Bicipiti',leg:'Quadricipiti',legcurl:'Femorali',fly:'Pettorali',
+ dip:'Tricipiti · pettorali',knee:'Addominali',parallelknee:'Addominali',
+ declineabs:'Addominali · obliqui',declineoblique:'Addominali · obliqui',
+ latpulldown:'Dorsali · bicipiti',latneutral:'Dorsali · bicipiti',
+ pushdown:'Tricipiti'
+};
+function exerciseMuscles(x){return muscleDescriptions[x.id]||x.group||'Gruppo muscolare'}
 function plans(){
  const p=state.plans[pi],mins=p.items.reduce((v,r)=>v+(ex(r.id).type==='cardio'?(r.minutes||0):Math.max(1,r.n||3)*1.5+(Math.max(0,(r.n||3)-1)*(r.rest||90)/60)),0);
  const menu='<h1>Schede settimanali</h1><div class="grid three plan-tabs">'+state.plans.map((_,i)=>btn('plan','Scheda '+['A','B','C'][i],'data-i="'+i+'"',pi===i?'primary':'')).join('')+'</div>';
@@ -497,7 +547,7 @@ function plans(){
   const x=ex(r.id),cardio=x.type==='cardio';
   const details=cardio?'<span>◷ '+fmt(r.minutes)+' min</span>':'<span>▤ '+fmt(r.n)+' serie</span><span>↻ '+fmt(r.reps)+' rip.</span>'+(x.type==='weight'?'<span>◈ '+(r.weight==null?'—':fmt(r.weight)+' kg')+'</span>':'')+'<span>◷ '+fmt(r.rest||90)+' s</span>';
   const fields='<div class="grid '+(cardio?'':'three')+'">'+(cardio?planfield(i,'minutes','Minuti',r.minutes):planfield(i,'n','Serie',r.n)+planfield(i,'reps','Rip.',r.reps)+(x.type==='weight'?planfield(i,'weight','Kg',r.weight):''))+(cardio?'':planfield(i,'rest','Recupero (s)',r.rest??90))+'</div>';
-  return '<article class="exercise-card"><div class="exercise-card-main" data-act="editPlanCard" data-i="'+i+'" role="button" tabindex="0" aria-label="Apri '+E(x.name)+' e modifica serie, ripetizioni e peso"><span class="exercise-index">'+(i+1)+'</span>'+photo(x)+'<div class="exercise-card-copy"><h3>'+E(x.name)+'</h3><div class="exercise-metrics">'+details+'</div></div><span class="exercise-open-indicator" aria-hidden="true">›</span></div><details class="exercise-edit"><summary>Altre opzioni</summary><div class="exercise-edit-inner"><div class="row">'+infoButton(x)+btn('move','↑','data-i="'+i+'" data-dir="-1" aria-label="Sposta in alto"','tiny')+btn('move','↓','data-i="'+i+'" data-dir="1" aria-label="Sposta in basso"','tiny')+btn('removePlan','Elimina','data-i="'+i+'"','tiny danger')+'</div><p>'+btn('replacePicker','⇄ Sostituisci','data-target="replacePlan" data-i="'+i+'"','wide')+'</p>'+fields+adviceCard(x,null,r)+'</div></details></article>'
+  return '<article class="exercise-card"><div class="exercise-card-main" data-act="editPlanCard" data-i="'+i+'" role="button" tabindex="0" aria-label="Apri '+E(x.name)+' e modifica serie, ripetizioni e peso"><span class="exercise-index">'+(i+1)+'</span>'+photo(x)+'<div class="exercise-card-copy"><h3>'+E(x.name)+'</h3><small class="exercise-muscle">'+E(exerciseMuscles(x))+'</small><div class="exercise-metrics">'+details+'</div></div><span class="exercise-open-indicator" aria-hidden="true">›</span></div><details class="exercise-edit"><summary>Altre opzioni</summary><div class="exercise-edit-inner"><div class="row">'+infoButton(x)+btn('move','↑','data-i="'+i+'" data-dir="-1" aria-label="Sposta in alto"','tiny')+btn('move','↓','data-i="'+i+'" data-dir="1" aria-label="Sposta in basso"','tiny')+btn('removePlan','Elimina','data-i="'+i+'"','tiny danger')+'</div><p>'+btn('replacePicker','⇄ Sostituisci','data-target="replacePlan" data-i="'+i+'"','wide')+'</p>'+fields+adviceCard(x,null,r)+'</div></details></article>'
  }).join('');
  return menu+summary+'<div class="plan-cta">'+btn('start','▶ Inizia allenamento','data-i="'+pi+'"','primary wide')+'</div>'+cards+setup;
 }
@@ -1368,7 +1418,9 @@ const bSeatedRowSynced=restoreBSeatedRow();
 const cLegCurlSynced=ensureCLegCurl();
 const cLatPulldownSynced=ensureCLatPulldown();
 const cNeutralSynced=ensureCNeutralGrip();
+const benchAbsSynced=consolidateBenchAbs();
 render();
+if(benchAbsSynced)toast('Addominali su panca unificati; aggiornate le schede future');
 if(cLatPulldownSynced)toast('Scheda C: Lat Pulldown 3 × 10 a 40 kg dopo il curl');
 if(cLegCurlSynced)toast('Scheda C: Leg Curl Optima aggiunto per le prossime sedute');
 if(bSeatedRowSynced)toast('Scheda B: Seated Row 3 × 10 a 35 kg aggiunta dopo Pushdown');
