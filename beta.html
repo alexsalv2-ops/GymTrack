@@ -1075,7 +1075,7 @@ function parseReportText(raw){
  const sep='(?:[ ]+|[ ]*\\n[ ]*(?:[a-z]{1,3}[ ]+)?)';
  let hits=[];
  for(const [key,label] of reportAliases){
-  let p=new RegExp('\\b(?:'+label.replace(/\\s\\\+/g,sep)+')\\b','g'),m;
+  let p=new RegExp('\\b(?:'+label.replace(/\\s\+/g,sep)+')\\b','g'),m;
   while((m=p.exec(s)))hits.push({key,start:m.index,end:p.lastIndex});
  }
  hits.sort((a,b)=>a.start-b.start||b.end-a.end);
@@ -1089,7 +1089,7 @@ function parseReportText(raw){
   // Preferred: value followed by unit. Backup: a single numeric reading nearby when
   // the OCR failed to recognise "kg", "%" or "kcal". Never choose among multiple values.
   const unit=spec[2]==='kg'?'kg':spec[2]==='%'?'%':spec[2]==='kcal'?'kcal':null;
-  const numerical=/\b(\d{1,5}(?:[.,]\d{1,3})?)\s*(kg|kcal|%|anni)?\b/g;
+  const numerical=/\b(\d{1,5}(?:[.,]\d{1,3})?)\s*(kg|kcal|%|anni)?(?=$|[\s,;.)])/g;
   let m,candidates=[];
   while((m=numerical.exec(chunk))){
    const n=Number(m[1].replace(',','.'));
