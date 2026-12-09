@@ -1553,7 +1553,14 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 window.addEventListener('message',e=>{
  if(!ocrFrame||e.source!==ocrFrame.contentWindow||e.origin!=='null'||e.data?.generation!==reportGeneration)return;let m=e.data;
  if(m.type==='ocr-progress'&&$('reportStatus'))$('reportStatus').textContent='OCR locale · '+String(m.status||'').slice(0,60)+(Number.isFinite(m.progress)?' '+Math.round(m.progress*100)+'%':'');
- if(m.type==='ocr-result'){let g=reportGeneration;clearOcrFrame();showReportText(m.text,g);setReportReading(false)}
+ if(m.type==='ocr-result'){
+  let g=reportGeneration;
+  // Compare both OCR layouts; choose the one recovering more distinct fields.
+  const a=String(m.text||''),b=String(m.alternativeText||'');
+  const score=t=>{const values=parseReportText(t);return reportAliases.filter(([k])=>values[k]!=null).length+(values.date?1:0)+(values.time?1:0)};
+  const chosen=b&&score(b)>score(a)?b:a;
+  clearOcrFrame();showReportText(chosen,g);setReportReading(false)
+ }
  if(m.type==='ocr-error'){clearOcrFrame();setReportReading(false);if($('reportStatus'))$('reportStatus').textContent='OCR non disponibile: '+String(m.error||'errore').slice(0,100)+'. Puoi incollare il testo da Google Lens o compilare i campi.'}
 });
 // Normalize the original exercise label on existing phones without altering logged sessions.
