@@ -9,13 +9,21 @@ window.addEventListener('message',async e=>{
  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();bitmap=null;
  worker=await Tesseract.createWorker('ita',1,{workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/ita@1.0.0/4.0.0_best_int',cacheMethod:'none',workerBlobURL:true,logger:m=>send('ocr-progress',{status:m.status,progress:m.progress})});
  await worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1'});let result=await worker.recognize(canvas),headerText='';
+ // Two-column RENPHO reports are frequently misread in single-block mode.
+ // Perform a second pass in sparse-text mode and send the better result.
+ let alternative='';
+ try{
+  await worker.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});
+  const extra=await worker.recognize(canvas);
+  alternative=String(extra.data.text||'');
+ }catch{}
  // Separate high-contrast pass for the small timestamp in the coloured header.
  try{
   const crop=document.createElement('canvas');crop.width=canvas.width;crop.height=Math.max(1,Math.round(canvas.height*.145));let ctx=crop.getContext('2d',{willReadFrequently:true});ctx.drawImage(canvas,0,0,crop.width,crop.height,0,0,crop.width,crop.height);
   let pixels=ctx.getImageData(0,0,crop.width,crop.height);for(let i=0;i<pixels.data.length;i+=4){let g=.299*pixels.data[i]+.587*pixels.data[i+1]+.114*pixels.data[i+2];let v=Math.max(0,Math.min(255,(200-g)*2.4));pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=v}ctx.putImageData(pixels,0,0);
   await worker.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'});let hdr=await worker.recognize(crop);headerText=String(hdr.data.text||'').slice(0,3000);
  }catch{}
- send('ocr-result',{text:(headerText+'\n'+String(result.data.text||'')).slice(0,24000)});
+ send('ocr-result',{text:(headerText+'\n'+String(result.data.text||'')).slice(0,24000),alternativeText:(headerText+'\n'+alternative).slice(0,24000)});
  }catch(err){send('ocr-error',{error:String(err?.message||'motore non disponibile').slice(0,100)})}finally{bitmap?.close();if(worker)try{await worker.terminate()}catch{}busy=false}
 });
 </script></body></html>
