@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10151e"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gymtrack-garmin.alexsalv2.workers.dev; form-action 'none'; base-uri 'none'"><title>GymTrack · Beta 0.2.60</title><link rel="manifest" href="./gymtrack.webmanifest"><link rel="icon" href="./gymtrack-192.svg" type="image/svg+xml">
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#10151e"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://gymtrack-garmin.alexsalv2.workers.dev; form-action 'none'; base-uri 'none'"><title>GymTrack · Beta 0.2.61</title><link rel="manifest" href="./gymtrack.webmanifest"><link rel="icon" href="./gymtrack-192.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#10151e;--card:#1b2532;--soft:#253343;--ink:#f4f7fb;--muted:#a8b8c9;--line:#354456;--lime:#c6f76e;--on:#14200a;--warn:#ffbd92}html[data-theme=light]{color-scheme:light;--bg:#edf1f4;--card:#fff;--soft:#e4ebf1;--ink:#17212d;--muted:#526476;--line:#cbd6df;--lime:#b6e862;--on:#14200a;--warn:#9e4d00}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}header,main{max-width:960px;margin:auto;padding:16px}header{display:flex;align-items:center;justify-content:space-between}header b{font-size:25px;letter-spacing:-1px}header b span{color:#82b83a}small,.muted{color:var(--muted)}main{padding-bottom:104px}h1{font-size:27px;margin:4px 0 12px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0}p{line-height:1.5;margin:8px 0 12px}button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:10px 13px;cursor:pointer;font-weight:650;min-height:42px}button.primary{background:var(--lime);color:var(--on);border-color:var(--lime)}button:disabled{opacity:.45}button.danger{color:var(--warn)}button.tiny{min-height:34px;padding:5px 10px;font-size:13px}input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0}input[type=checkbox]{width:20px;height:20px;accent-color:#8abf37}label{display:block;font-size:12px;color:var(--muted);margin:6px 0 5px}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.hero{border-color:#749b3e;background:linear-gradient(140deg,var(--card),var(--soft))}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{background:var(--soft);border-radius:13px;padding:13px;min-width:0}.stat b{display:block;font-size:24px;margin-top:5px;overflow-wrap:anywhere}.wide{width:100%}.line{border-top:1px solid var(--line);margin:10px 0}.item{border-bottom:1px solid var(--line);padding:10px 0}.item:last-child{border-bottom:0}.thumb{width:60px;height:60px;object-fit:cover;border-radius:12px;background:var(--soft)}.largephoto{width:100%;max-height:250px;object-fit:contain;background:var(--soft);border-radius:12px}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:5px 2px calc(5px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;max-width:150px;border:0;background:none;font-size:11px;padding:5px 1px;min-height:48px;color:var(--muted)}.nav button.active{color:var(--ink);background:var(--soft)}.nav b{display:block;font-size:19px;color:#82b83a}.sets{display:grid;grid-template-columns:25px minmax(55px,1fr) minmax(55px,1fr) 46px 34px;align-items:center;gap:7px;margin:8px 0}.sets input{text-align:center;padding:8px 4px}.sets button{padding:5px;min-height:32px}.bar{height:8px;border-radius:12px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:#8abf37}.timer{position:sticky;top:4px;z-index:2;background:var(--soft);border:1px solid var(--line);padding:10px;border-radius:12px;margin:12px 0}.timer strong{font-size:25px;font-variant-numeric:tabular-nums}.warn{color:var(--warn)}.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);padding:12px 20px;background:var(--lime);color:var(--on);border-radius:12px;max-width:90%;z-index:10;font-weight:bold}.hidden{display:none!important}dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(95vw,560px);max-height:90vh;overflow:auto;padding:16px}dialog::backdrop{background:#0009}a{color:var(--ink)}.tag{font-size:11px;color:var(--muted)}.bars{display:grid;gap:8px}.chartrow{display:grid;grid-template-columns:80px 1fr 66px;align-items:center;gap:8px}.chartrow span:last-child{text-align:right}.search{margin:8px 0}.tiles button{text-align:left;min-height:78px}.tiles b{font-size:18px;display:block;margin-bottom:4px}@media(min-width:720px){main{padding-top:8px}.hero h1{font-size:34px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:360px){.panel{padding:12px}.stat b{font-size:20px}.sets{gap:4px}}
 
@@ -80,6 +80,13 @@ html[data-theme=dark] header b span{color:#a8ff35}
 .home-progress-metric{background:#18221b;border-radius:12px;border:1px solid #375232;padding:12px 8px;min-width:0}
 .home-progress-label{font-size:12px;color:#b7c8b3}.home-progress-metric strong{display:block;margin-top:7px;color:#e8ffde;font-size:17px;overflow-wrap:anywhere;line-height:1.35}
 .home-progress-metric p{color:#a7b5a7;font-size:11px;line-height:1.45;margin:7px 0 0;overflow-wrap:anywhere}
+.home-mini-trend{margin:8px 0 4px;min-width:0;color:#a8ff35}
+.home-mini-trend svg{display:block;width:100%;height:44px;background:rgba(255,255,255,.025);border-radius:8px}
+.home-mini-trend.down{color:#ffb36b}.home-mini-trend.flat{color:#aab8ad}
+.home-mini-line{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.home-mini-dot{fill:currentColor}.home-mini-axis{stroke:#465448;stroke-width:.7;stroke-dasharray:3 4}
+.home-mini-trend small{display:block;font-size:10px;line-height:1.3;margin-top:3px;color:#bbcbb9;overflow-wrap:anywhere}
+.home-mini-trend.empty{font-size:11px;color:#9da99c;line-height:1.35;padding:9px 0}
 .home-progress-note{font-size:11px;color:#96a998;margin:13px 0 0;line-height:1.5}
 .home-more{border-radius:16px;border:1px solid #354638;margin:16px 0;background:#101a13}.home-more summary{padding:14px;color:#b3cab1;font-size:14px;cursor:pointer}.home-more .tiles{padding:8px 12px 15px}
 @media(min-width:650px){.home-plan-btn{flex-direction:row;gap:12px;min-height:80px;text-align:left;padding:13px}.home-plan-arrow{display:block;margin-left:auto;color:#a8ff35;font-size:24px}.home-progress-metric{padding:16px}}
@@ -94,7 +101,7 @@ html[data-theme=dark] header b span{color:#a8ff35}
 .home-reopen-last{margin:12px 0 0}.home-reopen-last button{min-height:44px;background:#1a271b;color:#d4f3c6;border:1px solid #618d43;font-size:14px}
 .home-last-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.home-last-actions button{flex:1;min-width:120px}
 .garmin-nearby{padding:10px;border:1px solid var(--line);border-radius:11px;margin:12px 0}.garmin-nearby summary{cursor:pointer;color:var(--lime)}
-</style></head><body><header><div><b>GYM<span>TRACK</span></b><br><small>Personal fitness dashboard · Beta 0.2.60</small></div><button class="tiny" data-act="go" data-tab="settings">⚙</button></header><main id="app"></main><nav id="nav" class="nav"></nav><dialog id="dlg"></dialog><dialog id="exerciseInfo" aria-labelledby="exerciseInfoTitle"></dialog><dialog id="photoViewer" aria-labelledby="photoTitle"><div class="photo-head"><h2 id="photoTitle">Foto macchinario</h2><button type="button" id="photoClose" aria-label="Chiudi foto">✕ Chiudi</button></div><div id="photoStage" tabindex="0" aria-label="Foto ingrandita, scorri per vedere i dettagli"><div id="photoCanvas"><img id="photoFull" alt=""></div></div><div class="photo-tools"><button type="button" id="photoMinus" aria-label="Riduci zoom">−</button><span id="photoZoomLevel" aria-live="polite">1×</span><button type="button" id="photoPlus" aria-label="Aumenta zoom">+</button><button type="button" id="photoFit">Adatta</button></div><small class="muted">Usa + e − per ingrandire; scorri la foto per leggere la targhetta.</small></dialog><div id="toast" class="toast hidden" role="status"></div><input id="renphoImage" type="file" class="hidden" accept="image/jpeg,image/png,image/webp"><input id="renphoFile" type="file" class="hidden" accept=".csv,text/csv,text/plain"><input id="fitFile" type="file" class="hidden" accept=".zip,.fit,application/zip,application/octet-stream"><input id="backup" class="hidden" type="file" accept=".json,application/json"><script>
+</style></head><body><header><div><b>GYM<span>TRACK</span></b><br><small>Personal fitness dashboard · Beta 0.2.61</small></div><button class="tiny" data-act="go" data-tab="settings">⚙</button></header><main id="app"></main><nav id="nav" class="nav"></nav><dialog id="dlg"></dialog><dialog id="exerciseInfo" aria-labelledby="exerciseInfoTitle"></dialog><dialog id="photoViewer" aria-labelledby="photoTitle"><div class="photo-head"><h2 id="photoTitle">Foto macchinario</h2><button type="button" id="photoClose" aria-label="Chiudi foto">✕ Chiudi</button></div><div id="photoStage" tabindex="0" aria-label="Foto ingrandita, scorri per vedere i dettagli"><div id="photoCanvas"><img id="photoFull" alt=""></div></div><div class="photo-tools"><button type="button" id="photoMinus" aria-label="Riduci zoom">−</button><span id="photoZoomLevel" aria-live="polite">1×</span><button type="button" id="photoPlus" aria-label="Aumenta zoom">+</button><button type="button" id="photoFit">Adatta</button></div><small class="muted">Usa + e − per ingrandire; scorri la foto per leggere la targhetta.</small></dialog><div id="toast" class="toast hidden" role="status"></div><input id="renphoImage" type="file" class="hidden" accept="image/jpeg,image/png,image/webp"><input id="renphoFile" type="file" class="hidden" accept=".csv,text/csv,text/plain"><input id="fitFile" type="file" class="hidden" accept=".zip,.fit,application/zip,application/octet-stream"><input id="backup" class="hidden" type="file" accept=".json,application/json"><script>
 'use strict';
 const $=s=>document.getElementById(s),app=$('app'),dlg=$('dlg'),KEY='gymtrack-beta-02',clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>crypto.randomUUID(),E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),N=(v,d=0)=>v===''||v==null?d:Number.isFinite(+v)?+v:d,lim=(v,a,b)=>Math.min(b,Math.max(a,N(v,a))),today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},fmt=v=>v==null||!Number.isFinite(+v)?'—':(+v).toLocaleString('it-IT',{maximumFractionDigits:2}),dateLabel=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—',safeId=s=>typeof s==='string'&&/^[a-zA-Z0-9_-]{1,100}$/.test(s),safeDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s),safePhoto=s=>typeof s==='string'&&/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s)&&s.length<2000000?s:'';
 const groups=['Macchinari','Panche','Pesi liberi','Corpo libero','Cardio'];
@@ -480,6 +487,58 @@ function homeCardioTrend(){
  if(!total)return {kind:'unknown',value:'—',detail:'Servono due attività sullo stesso attrezzo, con velocità o resistenza confrontabili.',compared:false};
  return {kind:plus&&minus?'mixed':plus?'up':minus?'down':'flat',value:plus+' migliorati',detail:flat+' stabili · '+minus+' con meno minuti. Confronto tra le ultime due volte sullo stesso attrezzo, a pari velocità o resistenza ('+total+' in totale).',compared:true,plus,minus};
 }
+// A compact, truthful trend: follow the same repeated exercise, never average
+// unrelated machines or compare cardio at different settings.
+function homeMiniTrend(type){
+ const byId=new Map();
+ for(const session of [...state.sessions].sort((a,b)=>a.date.localeCompare(b.date))){
+  for(const rec of session.items){
+   const exercise=ex(rec.id);
+   if(exercise.type!==type)continue;
+   let value,settings='';
+   if(type==='weight'){
+    const loads=doneSets(rec).filter(x=>Number.isFinite(x.weight)&&x.weight>0&&x.reps>0).map(x=>x.weight);
+    if(!loads.length)continue;
+    value=Math.max(...loads);
+   }else{
+    if(!rec.confirmed||!(Number(rec.minutes)>0))continue;
+    const values=[rec.speed,rec.incline,rec.resistance].map(v=>v===''||v==null?null:Number(v));
+    if(values.every(v=>v===null)||values.some(v=>v!==null&&!Number.isFinite(v)))continue;
+    settings=JSON.stringify(values);
+    value=Number(rec.minutes);
+   }
+   const key=rec.id+'|'+settings,rows=byId.get(key)||[];
+   if(rows.length&&rows.at(-1).date===session.date){
+    rows[rows.length-1].value=Math.max(rows.at(-1).value,value);
+   }else rows.push({date:session.date,value});
+   byId.set(key,rows);
+  }
+ }
+ const candidates=[...byId.entries()].filter(([,rows])=>rows.length>=2);
+ if(!candidates.length)return '<div class="home-mini-trend empty">Grafico disponibile dopo 2 sedute confrontabili</div>';
+ candidates.sort((a,b)=>b[1].at(-1).date.localeCompare(a[1].at(-1).date)||b[1].length-a[1].length);
+ const [key,all]=candidates[0],rows=all.slice(-6),values=rows.map(x=>x.value);
+ const low=Math.min(...values),high=Math.max(...values),spread=high-low;
+ const width=140,height=46,pad=5;
+ const points=values.map((v,i)=>[
+  pad+i*(width-pad*2)/(values.length-1),
+  spread?(height-pad-(v-low)/spread*(height-pad*2)):height/2
+ ]);
+ const coords=points.map(([x,y])=>x.toFixed(1)+','+y.toFixed(1)).join(' ');
+ const last=points.at(-1),delta=values.at(-1)-values.at(-2);
+ const direction=delta>.01?'up':delta<-.01?'down':'flat';
+ const label=ex(key.split('|')[0]).name;
+ const unit=type==='weight'?'kg':'min';
+ const readable=direction==='up'?'in salita':direction==='down'?'in discesa':'stabile';
+ return '<div class="home-mini-trend '+direction+'" role="img" aria-label="'+E(label)+': andamento '+readable+' nelle ultime '+rows.length+' sedute confrontabili">'+
+  '<svg viewBox="0 0 '+width+' '+height+'" preserveAspectRatio="none" aria-hidden="true">'+
+   '<line x1="'+pad+'" x2="'+(width-pad)+'" y1="'+(height/2)+'" y2="'+(height/2)+'" class="home-mini-axis"></line>'+
+   '<polyline points="'+coords+'" fill="none" class="home-mini-line"></polyline>'+
+   '<circle cx="'+last[0].toFixed(1)+'" cy="'+last[1].toFixed(1)+'" r="3" class="home-mini-dot"></circle>'+
+  '</svg>'+
+  '<small>'+E(label)+' · '+unit+' · '+rows.length+' sedute</small>'+
+  '</div>';
+}
 function homeProgressPanel(){
  const weight=homeWeightTrend(),strength=homeStrengthTrend(),endurance=homeCardioTrend();
  const comparisons=[strength,endurance].filter(x=>x.compared);
@@ -491,10 +550,10 @@ function homeProgressPanel(){
  negative?{kind:'down',title:'Alcuni valori sono scesi',detail:'In alcuni esercizi hai usato meno peso o fatto meno minuti. Può dipendere anche da come ti sentivi quel giorno.'}:
  {kind:'flat',title:'Prestazioni stabili',detail:'Nessuna variazione rilevata nei confronti disponibili.'};
  const tiles=[['Peso corporeo','weight',weight],['Forza','dumbbell',strength],['Resistenza','activity',endurance]].map(([label,icon,x])=>
- '<div class="home-progress-metric"><div class="home-progress-label">'+E(label)+'</div><strong>'+E(x.value)+'</strong><p>'+E(x.detail)+'</p></div>').join('');
+ '<div class="home-progress-metric"><div class="home-progress-label">'+E(label)+'</div>'+(icon==='weight'?'':homeMiniTrend(icon==='dumbbell'?'weight':'cardio'))+'<strong>'+E(x.value)+'</strong><p>'+E(x.detail)+'</p></div>').join('');
  return '<section class="home-progress-panel" aria-label="Riepilogo miglioramenti"><div class="row between"><h2>Come stai migliorando</h2>'+btn('go','Dettagli','data-tab="progress"','tiny')+'</div>'+
  '<div class="home-progress-status '+general.kind+'"><b>'+E(general.title)+'</b><p>'+E(general.detail)+'</p></div>'+
- '<div class="home-progress-grid">'+tiles+'</div><p class="home-progress-note">Forza = peso massimo sollevato nello stesso esercizio. Resistenza = minuti sullo stesso attrezzo a impostazioni uguali. Sono confronti delle registrazioni, non giudizi sulla tua forma fisica. Il peso corporeo è mostrato separatamente; Garmin non sostituisce i dati degli esercizi.</p></section>';
+ '<div class="home-progress-grid">'+tiles+'</div><p class="home-progress-note">I mini-grafici seguono un singolo esercizio recente, indicato sotto la linea. Forza = carico massimo nello stesso esercizio. Resistenza = minuti sullo stesso attrezzo a impostazioni uguali. Sono confronti delle registrazioni, non giudizi sulla tua forma fisica. Il peso corporeo è mostrato separatamente; Garmin non sostituisce i dati degli esercizi.</p></section>';
 }
 function home(){
  const dates=weekInfo().actual,last=sortSessions()[0],draft=draftStatus(),resume=!!draft;
